@@ -48,13 +48,16 @@
     systemd.user.services.wallpaper = {
       Unit = {
         Description = "set wallpaper";
-        After = [ "awww.service" ];
+        After = [ "awww.service" config.wayland.systemd.target ];
         Requires = [ "awww.service" ];
       };
 
       Service = {
         Type = "oneshot";
-        ExecStart = pkgs.writeShellScriptBin "set-wallpaper" "${lib.getExe config.services.awww.package} img ${../../../assets/ViktoriaLuiseWallpaper.jpg}";
+        ExecStart = pkgs.writeShellScript "set-wallpaper" "${lib.getExe config.services.awww.package} img ${../../../assets/ViktoriaLuiseWallpaper.jpg}";
+      };
+      Install = {
+        WantedBy = [ config.wayland.systemd.target ];
       };
     };
 
