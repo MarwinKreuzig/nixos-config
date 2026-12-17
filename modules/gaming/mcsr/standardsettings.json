@@ -136,7 +136,7 @@
   "hitboxes": true,
   "chunkborders": true,
   "pieDirectory": "root.gameRenderer.level.entities",
-  "perspective": 0,
+  "perspective": 1,
   "f1": false,
   "sneaking": false,
   "sprinting": true,
